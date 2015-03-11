@@ -1,6 +1,6 @@
 # Main dependencies 
 
-* OS: Ubuntu 14.04
+* OS: Ubuntu 14.04.
 * Application layer: Python 2.7 & Django 1.7.6 
 * Webserver: nginx
 * Database: MySQL
