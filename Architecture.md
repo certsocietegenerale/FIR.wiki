@@ -34,6 +34,8 @@ fir
 │   │   ├── js                               # bootstrap JS
 │   │   ├── momentjs                         # Time display JS
 │   │   └── select                           # Select widget CSS / JS
+│   ├── templates                            # Directory containing HTML files used throughout the application
+│   │   └── <directories>                    
 │   ├── admin.py                         # various admin settings
 │   ├── custom_urls 
 │   ├── fixtures                         # initial data
@@ -50,8 +52,6 @@ fir
 ├── README.md
 ├── requirements-dev.txt                 # PIP install requirements (development)
 ├── requirements.txt                     # PIP install requirements
-├── templates                            # Directory containing HTML files used throughout the application
-│   └── <directories>
 └── uploads                              # Directory containing files uploaded via FIR
     └── <directories>
 ```
