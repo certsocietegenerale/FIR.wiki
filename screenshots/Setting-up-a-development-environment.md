@@ -6,7 +6,7 @@ If you want to use FIR in a production environment, we recommend you follow the 
 
 Install dependencies:
 
-    $ sudo apt-get udpate
+    $ sudo apt-get update
     $ sudo apt-get install python-dev python-pip python-lxml git libxml2-dev libxslt1-dev libz-dev
     $ sudo pip install virtualenv
 
