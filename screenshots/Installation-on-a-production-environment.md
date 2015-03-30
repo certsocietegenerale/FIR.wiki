@@ -127,16 +127,19 @@ Create a `/etc/nginx/sites-available/fir` file with the following contents:
 server {
 	server_name FIR.DOMAIN.COM;
 
-        location / {
+	location / {
 		fastcgi_pass 127.0.0.1:54584;                  # This is the port you noted earlier from FCGI
+		fastcgi_param SERVER_NAME $server_name;
+		fastcgi_param SERVER_PORT $server_port;
+		fastcgi_param SERVER_PROTOCOL $server_protocol;
 		fastcgi_param PATH_INFO $fastcgi_script_name;
 		fastcgi_param REQUEST_METHOD $request_method;
 		fastcgi_param QUERY_STRING $query_string;
-        	fastcgi_param CONTENT_TYPE $content_type;
-        	fastcgi_param CONTENT_LENGTH $content_length;
-        }
+		fastcgi_param CONTENT_TYPE $content_type;
+		fastcgi_param CONTENT_LENGTH $content_length;
+	}
 
-        location /static/ {
+	location /static/ {
 		alias /your/installation/path/static/;
 	}
 
