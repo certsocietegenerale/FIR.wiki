@@ -4,11 +4,14 @@ If you just want to test FIR or set-up a development environment, check out the 
 
 This procedure was tested on a Ubuntu 14.04 system (minimal install) on a VM. 
 
-## Install MySQL
+## Install Prerequisites
+
+Install the prerequisites for running FIR with MySQL and nginx:
 
     $ sudo apt-get update
-    $ sudo apt-get install mysql-server libmysqlclient-dev python-pip python-dev
-    $ sudo pip install mysql-python
+    $ sudo apt-get install mysql-server libmysqlclient-dev python-pip python-dev gettext python-dev python-pip python-lxml git libxml2-dev libxslt1-dev libz-dev nginx
+
+## Configure MySQL database
 
 Create users:
 
@@ -19,11 +22,6 @@ Create users:
     > GRANT ALL PRIVILEGES ON `fir`.* TO 'fir'@'localhost';
 
 ## Install FIR
-
-Install dependencies:
-
-    $ sudo apt-get udpate
-    $ sudo apt-get install python-dev python-pip python-lxml git libxml2-dev libxslt1-dev libz-dev
 
 If you want to use a virtual environment, follow these steps:
 
@@ -41,6 +39,7 @@ Fork the GitHub repo and clone it:
 
     $ cd FIR
     $ sudo pip install -r requirements.txt       # Install dependencies
+    $ sudo pip install mysql-python
 
 Create a production configuration file by copying the `fir/config/production.py.sample` to `fir/config/production.py`
 
@@ -80,6 +79,13 @@ You'll need to change some permissions in order for the `www-data` to be able to
     $ sudo chown www-data logs/errors.log uploads
     $ sudo chmod 750 logs/errors.log uploads
 
+If you want to use internationalization:
+
+    $ cd incidents
+    $ django-admin.py compilemessages
+
+This will generate a bunch of `.mo` files that Django will use for translating the UI. This command should also be run in the directories of plugins that support internationalization.
+
 ## FCGI
 
 We need to install a Fast CGI portal for the Django app. Start by changing `www-data`'s shell:
@@ -112,10 +118,6 @@ The `exec` line must be adjusted if you're using a Python virtual environment. A
 To start the daemon, run `sudo start fir`. To restart it, run `sudo restart fir`. To stop it, `sudo stop fir`. You get it.
 
 ## nginx
-
-Install dependencies
-
-    $ sudo apt-get install nginx
 
 Remove the default configuration file:
 
