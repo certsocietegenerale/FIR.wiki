@@ -7,7 +7,7 @@ This procedure was tested on a Ubuntu 14.04 system (minimal install) on a VM.
 ## Install MySQL
 
     $ sudo apt-get update
-    $ sudo apt-get install mysql-server libmysqlclient-dev python-pip
+    $ sudo apt-get install mysql-server libmysqlclient-dev python-pip python-dev
     $ sudo pip install mysql-python
 
 Create users:
