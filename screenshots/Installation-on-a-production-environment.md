@@ -158,7 +158,7 @@ Enable the configuration:
 
 ## Create initial data
 
-Since you're not inputing any test data, you must manually populate different elements needed for FIR to work: users, incident categories, business lines / customers, and some labels. Everything can be done from the admin panel on `http://localhost:8000/admin` with superuser credentials.
+Since you're not inputing any test data, you must manually populate different elements needed for FIR to work: users, incident categories, business lines / customers, and some labels. Everything can be done from the admin panel on `http://localhost/admin` with superuser credentials.
 
 ### Creating labels
 
