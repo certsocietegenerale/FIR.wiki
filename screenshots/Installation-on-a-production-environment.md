@@ -31,9 +31,9 @@ If you want to use a virtual environment, follow these steps:
 
 Note: if you're using virtual environments, the next steps will have to be adjusted (i.e. do not run `pip` with `sudo`).
 
-Fork the GitHub repo and clone it:
+Clone the GitHub repo:
 
-    $ git clone https://github.com/<yourhandlehere>/FIR.git
+    $ git clone https://github.com/certsocietegenerale/FIR.git
 
 `cd` into the FIR directory and install Python dependencies:
 
