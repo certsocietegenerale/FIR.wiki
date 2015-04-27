@@ -179,7 +179,7 @@ You should then specify options for each of the labels. Remember that an inciden
 
 By default, the super-user you created earlier does not have access to the FIR views. You need to add a "normal" user to the database before you can actually use FIR. 
 
-Point your web browser to http://fir.domain.com/admin/ and log in with the superuser credentials you specified during install.
+Point your web browser to http://fir.domain.com/admin/ and log in with the superuser credentials you specified during install. If you imported users from the provided fixtures, the default superuser credentials are `admin`:`admin`.
 
 Once you're logged in, click on the `Add` button in the `Users` row. Fill-in the fields and click on save. On the next screen, go to the `Groups` section, click on "incident handlers", and on the arrow to add it to the column "Chosen groups". Click on `Save` at the bottom of the screen.
 
