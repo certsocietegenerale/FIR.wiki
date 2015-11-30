@@ -45,7 +45,7 @@ Create a production configuration file by copying the `fir/config/production.py.
 
     $ cp fir/config/production.py.sample fir/config/production.py
 
-**Change the settings in the `production.py` file according to your setup.**
+**Change the settings in the `production.py` file according to your setup. This includes the `ALLOWED_HOSTS` directive - change it to whatever `vhost` you're planning to use in your deployment. It**
 **Also, remember to change the [timezone](https://github.com/certsocietegenerale/FIR/blob/7f1d550ab4de46ed1ed8d003730a0316ce71a61b/fir/config/base.py#L14) in `base.py`**
 
 If you want to enable the [[plugins|Plugins]], copy the `fir/config/installed_apps.txt.sample` file to `fir/config/installed_apps.txt`:
@@ -150,6 +150,8 @@ server {
 	}
 }
 ```
+
+Make sure you replace `FIR.DOMAIN.COM` with the host you will be using to host your FIR install. This should match what you specified in the `ALLOWED_HOSTS` directive in `production.py`. (This solves `error 400` problems as described in [#46](/certsocietegenerale/FIR/issues/46))
 
 Enable the configuration:
 
