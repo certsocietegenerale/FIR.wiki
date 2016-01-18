@@ -38,10 +38,6 @@ Import initial data and test users (`admin:admin` and `dev:dev`):
     $ ./manage.py loaddata incidents/fixtures/seed_data.json
     $ ./manage.py loaddata incidents/fixtures/dev_users.json
 
-Create the `url.py` file by copying `fir/urls.py.sample` to `fir/urls.py`:
-
-    $ cp fir/urls.py.sample fir/urls.py
-
 If you happen not to live in `Europe/Paris`, make sur to change the [timezone](https://github.com/certsocietegenerale/FIR/blob/7f1d550ab4de46ed1ed8d003730a0316ce71a61b/fir/config/base.py#L14) in `base.py`
 
 Run the development server. It will restart automatically every time the code changes:
