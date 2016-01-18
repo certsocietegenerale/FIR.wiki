@@ -70,10 +70,6 @@ Collect static files (these will be cached for better performance)
 
     $ ./manage.py collectstatic --settings fir.config.production 
 
-Create the `url.py` file by copying `fir/urls.py.sample` to `fir/urls.py`:
-
-    $ cp fir/urls.py.sample fir/urls.py
-
 You'll need to change some permissions in order for the `www-data` to be able to access log files and write to the `uploads` directory:
 
     $ sudo chown www-data logs/errors.log uploads
