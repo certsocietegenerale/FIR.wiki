@@ -54,13 +54,13 @@ If you want to enable the [[plugins|Plugins]], copy the `fir/config/installed_ap
 
 Create the tables in the database:
 
-    $ ./manage.py syncdb --settings fir.config.production
+    $ ./manage.py migrate --settings fir.config.production
+
+Create a superuser:
+
+    $ ./manage.py createsuperuser
 
 You will be asked for super-user account credentials. Enter them to continue.
-
-Apply the migrations:
-
-    $ ./manage.py migrate --settings fir.config.production
 
 Import initial data (you can change these later from the Django backend):
 
