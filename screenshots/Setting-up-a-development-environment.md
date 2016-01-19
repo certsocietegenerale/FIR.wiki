@@ -30,7 +30,6 @@ If you want to enable the [[Plugins|plugins]], copy the `fir/config/installed_ap
 
 Create the tables in the database:
 
-    $ ./manage.py syncdb --noinput
     $ ./manage.py migrate
 
 Import initial data and test users (`admin:admin` and `dev:dev`):
