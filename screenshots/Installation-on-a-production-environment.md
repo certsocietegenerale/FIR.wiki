@@ -58,7 +58,7 @@ Create the tables in the database:
 
 Create a superuser:
 
-    $ ./manage.py createsuperuser
+    $ ./manage.py createsuperuser --settings fir.config.production
 
 You will be asked for super-user account credentials. Enter them to continue.
 
