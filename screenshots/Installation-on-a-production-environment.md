@@ -82,9 +82,15 @@ If you want to use internationalization:
 
 This will generate a bunch of `.mo` files that Django will use for translating the UI. This command should also be run in the directories of plugins that support internationalization.
 
-## FCGI
+## uWSGI
 
-We need to install a Fast CGI portal for the Django app. Start by changing `www-data`'s shell:
+We need to install uWSGI in order to serve our application:
+
+```
+$ sudo pip install uwsgi
+```
+
+Change `www-data`'s shell:
 
 ```
 $ sudo chsh www-data
@@ -93,10 +99,17 @@ Enter the new value, or press ENTER for the default
 	Login Shell [/usr/sbin/nologin]: /bin/sh
 ```
 
+Create a directory for the socket:
+
+```
+$ mkdir run
+$ sudo chown www-data run
+```
+
 Next, create a file in `/etc/init/fir.conf` with the following contents:
 
 ```
-description "FIR - Django FastCGI"
+description "FIR - Django uWSGI"
 
 start on runlevel [2345]
 stop on runlevel [!2345]
@@ -106,14 +119,20 @@ setgid www-data
 
 respawn
 
-exec /usr/bin/python /path/to/your/fir/install/manage.py runfcgi --settings fir.config.production daemonize=false protocol=fcgi host=127.0.0.1 port=54584
+exec uwsgi --socket /path/to/your/FIR/install/run/fir.sock --chdir /path/to/your/FIR/install/ --module fir.wsgi
 ```
 
-The `exec` line must be adjusted if you're using a Python virtual environment. Also make sure to note the port variable (change it if you want to), you'll be using it later.
+The `exec` line must be adjusted if you're using a Python virtual environment.
 
 To start the daemon, run `sudo start fir`. To restart it, run `sudo restart fir`. To stop it, `sudo stop fir`. You get it.
 
+Please note that it will only work if your configuration file is `fir/config/production.py`. Otherwise, you will need to update the file `fir/wsgi.py` with the correct settings module.
+
 ## nginx
+
+Download uwsgi params:
+
+    $ wget https://raw.githubusercontent.com/nginx/nginx/master/conf/uwsgi_params -P run
 
 Remove the default configuration file:
 
@@ -122,27 +141,20 @@ Remove the default configuration file:
 Create a `/etc/nginx/sites-available/fir` file with the following contents:
 
 ```
+upstream fir {
+	server unix:///path/to/your/FIR/install/run/fir.sock;
+}
+
 server {
 	server_name FIR.DOMAIN.COM;
 
 	location / {
-		fastcgi_pass 127.0.0.1:54584;                  # This is the port you noted earlier from FCGI
-		fastcgi_param SERVER_NAME $server_name;
-		fastcgi_param SERVER_PORT $server_port;
-		fastcgi_param SERVER_PROTOCOL $server_protocol;
-		fastcgi_param PATH_INFO $fastcgi_script_name;
-		fastcgi_param REQUEST_METHOD $request_method;
-		fastcgi_param QUERY_STRING $query_string;
-		fastcgi_param CONTENT_TYPE $content_type;
-		fastcgi_param CONTENT_LENGTH $content_length;
+		uwsgi_pass fir;
+		include /path/to/your/FIR/install/run/uwsgi_params;
 	}
 
 	location /static/ {
-		alias /your/installation/path/static/;
-	}
-
-	location /files/ {
-		alias /your/installation/path/uploads/;
+		alias /path/to/your/FIR/install/static/;
 	}
 }
 ```
@@ -174,8 +186,6 @@ The four mandatory label groups are `detection`, `action`, `actor`, and `plan`. 
 You should then specify options for each of the labels. Remember that an incident has a mandatory `detection` field, and comments have a mandatory `action` field; You'll need to populate at least those two. Other fields are optional, but we strongly encourage you to use them. For a more complete list of what we recommend you to use, inspire yourself from the fixtures in `incident/fixtures/seed_data.json`
 
 ### Creating users
-
-By default, the super-user you created earlier does not have access to the FIR views. You need to add a "normal" user to the database before you can actually use FIR. 
 
 Point your web browser to http://fir.domain.com/admin/ and log in with the superuser credentials you specified during install. If you imported users from the provided fixtures, the default superuser credentials are `admin`:`admin`.
 
