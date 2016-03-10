@@ -1,6 +1,9 @@
+**Before you start**: The development environment is great for testing FIR or using it occasionally or daily with very small teams. If you want to use FIR in a production environment where performance is a must, we recommend you follow the instructions in [[Installation on a production environment]]
+
+---
+
 If you want to contribute or work on FIR to tailor it to your needs, follow these instructions to set-up a dev environment. Feel free to submit any pull requests you think might have their place in the main FIR repo.
 
-If you want to use FIR in a production environment, we recommend you follow the instructions in [[Installation on a production environment]]
 
 ## Installation
 
