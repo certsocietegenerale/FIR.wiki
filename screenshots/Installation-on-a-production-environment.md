@@ -1,3 +1,7 @@
+**Before you start**: The production environment is great for running FIR with performance and stability (eg. a real RDBMS) in mind. If you want to test FIR just to get acquainted with it or if you want a quick install, we recommend you follow the instructions in [[Installation on a production environment]].
+
+---
+
 This will explain how to install FIR on a production environment. As an example, we will be using `nginx` as a reverse-proxy and `MySQL` as DBMS. Feel free to adapt it to you own needs (PostgreSQL, Apache, etc.)
 
 If you just want to test FIR or set-up a development environment, check out the [[Setting up a development environment]] page.
