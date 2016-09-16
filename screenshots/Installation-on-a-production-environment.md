@@ -132,6 +132,32 @@ To start the daemon, run `sudo start fir`. To restart it, run `sudo restart fir`
 
 Please note that it will only work if your configuration file is `fir/config/production.py`. Otherwise, you will need to update the file `fir/wsgi.py` with the correct settings module.
 
+Alternatively, if you're using `systemd`, the following script in `/etc/systemd/system/fir_uwsgi.service` should work:
+
+```
+[Unit]
+Description=uWSGI instance for FIR
+After=syslog.target
+
+[Service]
+User=nginx
+Group=nginx
+WorkingDirectory=/path/to/your/FIR/install/
+ExecStart=/usr/bin/uwsgi --socket /path/to/your/FIR/install/run/fir.sock --chdir /path/to/your/FIR/install/ --module fir.wsgi
+Restart=always
+KillSignal=SIGQUIT
+Type=Debug
+StandardError=syslog
+NotifyAccess=All
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Then run:
+
+    $ sudo service fir_uwsgi start
+
 ## nginx
 
 Download uwsgi params:
