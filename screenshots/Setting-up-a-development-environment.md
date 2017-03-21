@@ -54,6 +54,10 @@ Get the latest version of the code:
 
     $ git pull
 
+Make sure you to install new dependencies:
+
+    $ pip install -r requirements.txt  # Use sudo if your environment requires it
+
 Sync the changes in the database schema, if any.
 
     $ ./manage.py migrate
