@@ -20,7 +20,7 @@ Install the prerequisites for running FIR with MySQL and nginx:
 Create users:
 
     $ mysql -uroot -p
-    > CREATE DATABASE fir;
+    > CREATE DATABASE fir CHARACTER SET utf8;
     > CREATE USER 'fir'@'localhost' IDENTIFIED BY 'THIS_IS_A_PASSWORD_CHANGE_ME_PLZ';
     > GRANT USAGE ON *.* TO 'fir'@'localhost';
     > GRANT ALL PRIVILEGES ON `fir`.* TO 'fir'@'localhost';
