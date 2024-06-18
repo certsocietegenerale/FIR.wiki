@@ -13,7 +13,8 @@ This procedure was tested on a Ubuntu 14.04 system (minimal install) on a VM.
 Install the prerequisites for running FIR with MySQL and nginx:
 
     $ sudo apt-get update
-    $ sudo apt-get install mysql-server libmysqlclient-dev gettext python-dev python-pip python-lxml git libxml2-dev libxslt1-dev libz-dev nginx
+    $ sudo apt-get install mysql-server libmysqlclient-dev gettext python-dev python-pip python-lxml git libxml2-dev libxslt1-dev libz-dev nginx pkg-config
+
 
 ## Configure MySQL database
 
