@@ -13,7 +13,7 @@ This procedure was tested on a Ubuntu 14.04 system (minimal install) on a VM.
 Install the prerequisites for running FIR with MySQL and nginx:
 
     $ sudo apt-get update
-    $ sudo apt-get install mysql-server libmysqlclient-dev gettext python-dev python-pip python-lxml git libxml2-dev libxslt1-dev libz-dev nginx pkg-config
+    $ sudo apt-get install mysql-server libmysqlclient-dev gettext python-dev python-pip python-lxml git libxml2-dev libxslt1-dev libz-dev nginx pkg-config python-is-python3
 
 
 ## Configure MySQL database
@@ -30,7 +30,7 @@ Create users:
 
 If you want to use a virtual environment, follow these steps:
 
-    $ sudo pip install virtualenv
+    $ pip install virtualenv
     $ virtualenv env-FIR
     $ source env-FIR/bin/activate           # Switch to virtualenv
 
@@ -43,8 +43,7 @@ Clone the GitHub repo:
 `cd` into the FIR directory and install Python dependencies:
 
     $ cd FIR
-    $ sudo pip install -r requirements.txt       # Install dependencies
-    $ sudo pip install mysql-python
+    $ pip install -r requirements.txt
 
 Create a production configuration file by copying the `fir/config/production.py.sample` to `fir/config/production.py`
 
