@@ -98,11 +98,11 @@ Create a directory for the socket:
 $ sudo install -d -o www-data -g www-data -m 700 /run/fir
 ```
 
-Next, create a file in `/etc/systemd/system/fir_uwsgi.service` with the following content:
+Next, create a file in `/etc/systemd/system/fir.service` with the following content:
 
 ```
 [Unit]
-Description=uWSGI instance for FIR
+Description=Fast Incident Response
 After=syslog.target
 
 [Service]
@@ -124,8 +124,8 @@ Then start FIR with the following commands:
 
 ```
 $ sudo systemctl daemon-reload
-$ sudo systemctl start fir_uwsgi.service # start FIR
-$ sudo systemctl enable fir_uwsgi.service # configure FIR to start automatically on boot
+$ sudo systemctl start fir.service # start FIR
+$ sudo systemctl enable fir.service # configure FIR to start automatically on boot
 ```
 
 Please note that it will only work if your configuration file is `fir/config/production.py`. Otherwise, you will need to update the file `fir/wsgi.py` with the correct settings module.
@@ -212,4 +212,4 @@ Update static files, if necessary:
 
 Restart the server:
 
-    $ sudo restart fir
+    $ sudo systemctl restart fir
