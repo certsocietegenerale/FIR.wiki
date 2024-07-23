@@ -6,14 +6,14 @@ This will explain how to install FIR on a production environment. As an example,
 
 If you just want to test FIR or set-up a development environment, check out the [[Setting up a development environment]] page.
 
-This procedure was tested on a Ubuntu 22.04 system (minimal install) on a VM. 
+This procedure was tested on a Ubuntu 22.04 system. 
 
 ## Install Prerequisites
 
 Install the prerequisites for running FIR with MySQL and nginx:
 
-    $ sudo apt-get update
-    $ sudo apt-get install mysql-server libmysqlclient-dev gettext python-dev python-pip python-lxml git libxml2-dev libxslt1-dev libz-dev nginx pkg-config python-is-python3
+    $ sudo apt update
+    $ sudo apt install mysql-server libmysqlclient-dev gettext python3-dev python3-pip python3-lxml git libxml2-dev libxslt1-dev libz-dev nginx pkg-config python-is-python3 python3-virtualenv
 
 
 ## Configure MySQL database
@@ -28,16 +28,16 @@ Create users:
 
 ## Install FIR
 
-If you want to use a virtual environment, follow these steps:
+Create a folder `/opt/fir` owned by `www-data`
 
-    $ pip install virtualenv
+    $ sudo install -d -o www-data -g www-data -m 755 /opt/fir
+    $ sudo -u www-data bash
+    $ cd /opt/fir
+
+then, create a virtual environment and clone the git repo:
+
     $ virtualenv env-FIR
-    $ source env-FIR/bin/activate           # Switch to virtualenv
-
-Note: if you're using virtual environments, the next steps will have to be adjusted (i.e. do not run `pip` with `sudo`).
-
-Clone the GitHub repo:
-
+    $ source env-FIR/bin/activate
     $ git clone https://github.com/certsocietegenerale/FIR.git
 
 `cd` into the FIR directory and install Python dependencies:
@@ -74,15 +74,10 @@ Collect static files (these will be cached for better performance)
 
     $ ./manage.py collectstatic --settings fir.config.production 
 
-You'll need to change some permissions in order for the `www-data` to be able to access log files and write to the `uploads` directory:
-
-    $ sudo chown www-data logs/errors.log uploads
-    $ sudo chmod 750 logs/errors.log uploads
-
 If you want to use internationalization:
 
     $ cd incidents
-    $ django-admin.py compilemessages
+    $ django-admin compilemessages
 
 This will generate a bunch of `.mo` files that Django will use for translating the UI. This command should also be run in the directories of plugins that support internationalization.
 
@@ -91,48 +86,19 @@ This will generate a bunch of `.mo` files that Django will use for translating t
 We need to install uWSGI in order to serve our application:
 
 ```
-$ sudo pip install uwsgi
+$ pip install uwsgi
 ```
 
-Change `www-data`'s shell:
+then exit `env-FIR` virtualenv and `www-data` shell: you will need root permissions for the next steps
 
-```
-$ sudo chsh www-data
-Changing the login shell for www-data
-Enter the new value, or press ENTER for the default
-	Login Shell [/usr/sbin/nologin]: /bin/sh
-```
 
 Create a directory for the socket:
 
 ```
-$ mkdir run
-$ sudo chown www-data run
+$ sudo install -d -o www-data -g www-data -m 700 /run/fir
 ```
 
-Next, create a file in `/etc/init/fir.conf` with the following contents:
-
-```
-description "FIR - Django uWSGI"
-
-start on runlevel [2345]
-stop on runlevel [!2345]
-
-setuid www-data
-setgid www-data
-
-respawn
-
-exec uwsgi --socket /path/to/your/FIR/install/run/fir.sock --chdir /path/to/your/FIR/install/ --module fir.wsgi
-```
-
-The `exec` line must be adjusted if you're using a Python virtual environment.
-
-To start the daemon, run `sudo start fir`. To restart it, run `sudo restart fir`. To stop it, `sudo stop fir`. You get it.
-
-Please note that it will only work if your configuration file is `fir/config/production.py`. Otherwise, you will need to update the file `fir/wsgi.py` with the correct settings module.
-
-Alternatively, if you're using `systemd`, the following script in `/etc/systemd/system/fir_uwsgi.service` should work:
+Next, create a file in `/etc/systemd/system/fir_uwsgi.service` with the following content:
 
 ```
 [Unit]
@@ -140,10 +106,10 @@ Description=uWSGI instance for FIR
 After=syslog.target
 
 [Service]
-User=nginx
-Group=nginx
-WorkingDirectory=/path/to/your/FIR/install/
-ExecStart=/usr/local/bin/uwsgi --socket /path/to/your/FIR/install/run/fir.sock --chdir /path/to/your/FIR/install/ --module fir.wsgi
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/fir/FIR
+ExecStart=/opt/fir/env-FIR/bin/uwsgi --socket /run/fir/fir.sock --chdir /opt/fir/FIR --module fir.wsgi
 Restart=always
 KillSignal=SIGQUIT
 Type=Debug
@@ -154,15 +120,21 @@ NotifyAccess=All
 WantedBy=multi-user.target
 ```
 
-Then run:
+Then start FIR with the following commands:
 
-    $ sudo service fir_uwsgi start
+```
+$ sudo systemctl daemon-reload
+$ sudo systemctl start fir_uwsgi.service # start FIR
+$ sudo systemctl enable fir_uwsgi.service # configure FIR to start automatically on boot
+```
+
+Please note that it will only work if your configuration file is `fir/config/production.py`. Otherwise, you will need to update the file `fir/wsgi.py` with the correct settings module.
 
 ## nginx
 
 Download uwsgi params:
 
-    $ wget https://raw.githubusercontent.com/nginx/nginx/master/conf/uwsgi_params -P run
+    $ sudo wget https://raw.githubusercontent.com/nginx/nginx/master/conf/uwsgi_params -P /etc/nginx
 
 Remove the default configuration file:
 
@@ -170,22 +142,21 @@ Remove the default configuration file:
 
 Create a `/etc/nginx/sites-available/fir` file with the following contents:
 
-```
-upstream fir {
-	server unix:///path/to/your/FIR/install/run/fir.sock;
+```upstream fir {
+        server unix:///run/fir/fir.sock;
 }
 
 server {
-	server_name FIR.DOMAIN.COM;
+        server_name FIR.DOMAIN.COM;
 
-	location / {
-		uwsgi_pass fir;
-		include /path/to/your/FIR/install/run/uwsgi_params;
-	}
+        location / {
+                uwsgi_pass fir;
+                include /etc/nginx/uwsgi_params;
+        }
 
-	location /static/ {
-		alias /path/to/your/FIR/install/static/;
-	}
+        location /static/ {
+                alias /opt/fir/FIR/static/;
+        }
 }
 ```
 
@@ -194,7 +165,7 @@ Make sure you replace `FIR.DOMAIN.COM` with the host you will be using to host y
 Enable the configuration:
 
     $ sudo ln -s /etc/nginx/sites-available/fir /etc/nginx/sites-enabled/fir
-    $ sudo service nginx reload
+    $ sudo systemctl reload nginx 
 
 ## Create initial data
 
