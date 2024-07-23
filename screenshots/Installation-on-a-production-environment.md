@@ -68,7 +68,7 @@ You will be asked for super-user account credentials. Enter them to continue.
 
 Import initial data (you can change these later from the Django backend):
 
-    $ ./manage.py loaddata incidents/fixtures/seed_data.json --settings fir.config.production
+    $ ./manage.py loaddata incidents/fixtures/01_seed_data.json --settings fir.config.production
 
 Collect static files (these will be cached for better performance)
 
@@ -213,7 +213,7 @@ FIR uses these "label groups" to know how where to map the labels. If you follow
 
 The four mandatory label groups are `detection`, `action`, `actor`, and `plan`. You can add these through the admin interface in the "Label groups" section. 
 
-You should then specify options for each of the labels. Remember that an incident has a mandatory `detection` field, and comments have a mandatory `action` field; You'll need to populate at least those two. Other fields are optional, but we strongly encourage you to use them. For a more complete list of what we recommend you to use, inspire yourself from the fixtures in `incident/fixtures/seed_data.json`
+You should then specify options for each of the labels. Remember that an incident has a mandatory `detection` field, and comments have a mandatory `action` field; You'll need to populate at least those two. Other fields are optional, but we strongly encourage you to use them. For a more complete list of what we recommend you to use, inspire yourself from the fixtures in `incident/fixtures/01_seed_data.json`
 
 ### Creating users
 
