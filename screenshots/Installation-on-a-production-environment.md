@@ -6,7 +6,7 @@ This will explain how to install FIR on a production environment. As an example,
 
 If you just want to test FIR or set-up a development environment, check out the [[Setting up a development environment]] page.
 
-This procedure was tested on a Ubuntu 14.04 system (minimal install) on a VM. 
+This procedure was tested on a Ubuntu 22.04 system (minimal install) on a VM. 
 
 ## Install Prerequisites
 
