@@ -142,7 +142,8 @@ Remove the default configuration file:
 
 Create a `/etc/nginx/sites-available/fir` file with the following contents:
 
-```upstream fir {
+```
+upstream fir {
         server unix:///run/fir/fir.sock;
 }
 
