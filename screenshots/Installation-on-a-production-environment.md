@@ -184,6 +184,7 @@ User=www-data
 Group=www-data
 WorkingDirectory=/opt/fir/FIR
 ExecStart=/opt/fir/env-FIR/bin/celery -A fir_celery.celeryconf.celery_app worker -l info
+Environment="DJANGO_SETTINGS_MODULE=fir.config.production"
 Restart=always
 KillSignal=SIGQUIT
 Type=Debug
