@@ -169,7 +169,7 @@ Enable the configuration:
 
 ## Running Celery
 
-If you enabled some plugins such as `fir_notification` or `fir_abuse`, you need to enable a celery worker which will handle asynchronous tasks. 
+Some plugins, such as `fir_notification` or `fir_abuse`, are using celery workers to process asynchronous tasks. If you enabled these plugins, you may want to create a systemd service. 
 
 
 create a file in `/etc/systemd/system/fir_worker.service` with the following content:
