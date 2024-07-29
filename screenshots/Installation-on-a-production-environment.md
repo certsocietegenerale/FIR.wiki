@@ -166,6 +166,42 @@ Enable the configuration:
     $ sudo ln -s /etc/nginx/sites-available/fir /etc/nginx/sites-enabled/fir
     $ sudo systemctl reload nginx 
 
+
+## Running Celery
+
+If you enabled some plugins such as `fir_notification` or `fir_abuse`, you need to enable a celery worker which will handle asynchronous tasks. 
+
+
+create a file in `/etc/systemd/system/fir_worker.service` with the following content:
+
+```
+[Unit]
+Description=Fast Incident Response worker
+After=syslog.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/fir/FIR
+ExecStart=/opt/fir/env-FIR/bin/celery -A fir_celery.celeryconf worker -l info
+Restart=always
+KillSignal=SIGQUIT
+Type=Debug
+StandardError=syslog
+NotifyAccess=All
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Then, enable the worker:
+
+```
+$ sudo systemctl daemon-reload
+$ sudo systemctl start fir_worker.service # start FIR celery worker
+$ sudo systemctl enable fir_worker.service # configure celery worker to start automatically on boot
+```
+
 ## Create initial data
 
 Since you're not inputing any test data, you must manually populate different elements needed for FIR to work: users, incident categories, business lines / customers, and some labels. Everything can be done from the admin panel on `http://localhost/admin` with superuser credentials.
