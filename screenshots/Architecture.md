@@ -1,15 +1,6 @@
-# Main dependencies 
 
-* OS: Ubuntu 14.04
-* Application layer: Python 2.7 & Django 1.7.6 
-* Webserver: nginx
-* Database: MySQL
 
-It should be pretty straightforward to change nginx or MySQL for your webserver / DBMS of choice.
-
-## Django
-
-Django is an MVC (model-view-controller)-oriented framework. This is what the Django arborescence looks like for FIR:
+FIR is coded using Django, which is an MVC (model-view-controller)-oriented framework. This is what the Django tree structure looks like for FIR:
 
 ```
 fir
