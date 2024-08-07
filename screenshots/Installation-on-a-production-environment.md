@@ -1,4 +1,4 @@
-**Before you start**: The production environment is great for running FIR with performance and stability (eg. a real RDBMS) in mind. If you want to test FIR just to get acquainted with it or if you want a quick install, we recommend you to run FIR [using docker](https://github.com/certsocietegenerale/FIR/tree/master/docker).
+**Before you start**: The production environment is great for running FIR with performance and stability in mind. If you want to test FIR just to get acquainted with it or if you want a quick install, we recommend you to run FIR [using docker](https://github.com/certsocietegenerale/FIR/tree/master/docker).
 
 ---
 
