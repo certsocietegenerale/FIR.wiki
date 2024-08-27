@@ -11,7 +11,7 @@ This procedure was tested on a Ubuntu 22.04 system.
 Install the prerequisites for running FIR with MySQL and nginx:
 
     $ sudo apt update
-    $ sudo apt install mysql-server libmysqlclient-dev gettext python3-dev python3-pip python3-lxml git libxml2-dev libxslt1-dev libz-dev nginx pkg-config python-is-python3 python3-virtualenv redis
+    $ sudo apt install mysql-server libmysqlclient-dev gettext python3-dev python3-pip python3-lxml git libxml2-dev libxslt1-dev libz-dev nginx pkg-config python-is-python3 python3-virtualenv redis libsasl2-dev libldap2-dev
 
 
 ## Configure MySQL database
