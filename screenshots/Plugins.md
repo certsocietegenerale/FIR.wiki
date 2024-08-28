@@ -19,4 +19,3 @@ In order to install plugins, follow these steps:
 2. Make sure the plugin directory is in your python path. This is being done by default for plugins shipped with FIR.
 3. Add your plugin name to the `installed_apps.txt` file in `fir/config`. If it doesn't exist, copy the `fir/config/installed_apps.txt.sample` file to `fir/config/installed_apps.txt`. This will enable `fir_todos`, `fir_nuggets`, and `fir_alerting`. You can individually disable plugins by removing their name from the `installed_apps.txt` file.
 4. Follow the installation steps specified in the plugin's README file.
-5. Follow the [[instructions|Installation-on-a-production-environment#keeping-your-fir-installation-up-to-date]] for keeping FIR up-to-date. As a general rule, this should be done after making changes to FIR or installing new plugins.
