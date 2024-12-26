@@ -11,5 +11,5 @@ If you're going to use or test FIR, we recommend that you start reading up here 
   * [[Incident views]]
   * [[Stats]]
 * Development: 
-* [[Architecture details|Architecture]]
-* [[Plugins|Plugins]]
+  * [[Architecture details|Architecture]]
+  * [[Plugins|Plugins]]
