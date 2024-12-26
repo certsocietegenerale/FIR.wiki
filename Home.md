@@ -8,7 +8,6 @@ If you're going to use or test FIR, we recommend that you start reading up here 
 * [[Installation on a production environment]] (recommended for daily usage)
 * [[Architecture details|Architecture]]
 * [[Plugins|Plugins]]
-* [[User manual]]
-  * [[Creating and editing incidents]]
-  * [[Incident views]]
-  * [[Stats]]
+* [[Creating and editing incidents]]
+* [[Incident views]]
+* [[Stats]]
