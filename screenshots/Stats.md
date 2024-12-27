@@ -5,7 +5,6 @@ FIR has a statistics module that should be able to respond to most reporting nee
 This is a yearly view of incidents and events in FIR. Different graphs show the same data broken down by category, severity, origin of detection, and business line.
 
 ![stats_yearly](https://github.com/user-attachments/assets/c88db63f-36e4-427f-8a2b-c6140e729ec7)
-screenshots/stats_yearly.png)
 
 ![stats_yearly_by_properties](https://github.com/user-attachments/assets/4413cb92-734d-49ea-a355-4b0f3202b15c)
 
