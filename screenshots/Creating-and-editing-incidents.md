@@ -50,7 +50,8 @@ Here is what you have, from top to bottom:
 * The different possible information tabs:
   * Comments: these are free-form, and should describe the **incident timeline** (ex: "sent abuse/alert", "received evidence X", "asked for more information", etc.)
 
-  ![details_add_comment](https://github.com/user-attachments/assets/3a25cd63-f3dd-48cc-9964-6efa9485e2fb)
+  ![details_comments](https://github.com/user-attachments/assets/1cbaaed9-c82b-400d-a467-86e46d66c16f)
+
   * Artifacts: automatically extracted information (by default: IP addresses, hostnames, URLs, email addresses, hashes) related to this event. Correlated artifacts are displayed in red.
   ![details_artifacts](https://github.com/user-attachments/assets/080d3733-d6b0-45f8-8ecb-4189a6d81523)
   * Investigation timeline: In contrast to the incident timeline, the **investigation timeline** should be used for timelining technical evidence found in a case. See the [fir_nuggets](https://github.com/certsocietegenerale/FIR/tree/master/fir_nuggets) plugin for additional details.
