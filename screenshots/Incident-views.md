@@ -1,6 +1,6 @@
 ## Dashboard
 
-![](https://github.com/certsocietegenerale/FIR/wiki/screenshots/dashboard.png)
+![dashboard](https://github.com/user-attachments/assets/1f25b257-383c-45ef-870b-d32a12f52aed)
 
 The dashboard is split in two. At the top, you have a list of the starred incidents. You can star/unstar any incident by just clicking on the star icon in any incident list.
 
@@ -11,7 +11,7 @@ Then, there is tabs, that can contain any view interesting for the incident hand
 * `Old`: list of the top 20 incidents with the status `Open` that have not received the love they deserved recently
 * `Tasks`: this is provided by the [fir_todos](https://github.com/certsocietegenerale/FIR/tree/master/fir_todos) plugin, and will display all todo items with `CERT` as accountable
 
-![](https://github.com/certsocietegenerale/FIR/wiki/screenshots/dashboard_tasks.png)
+![dashboard_tasks](https://github.com/user-attachments/assets/b4e8d759-accb-4da5-9cb6-9032f869b52b)
 
 ## Incidents and events
 
@@ -24,7 +24,7 @@ Incidents and events will display differently depending on their status:
 * `Blocked` incidents will be displayed in red
 * `Closed` incidents will be grayed out
 
-![](https://github.com/certsocietegenerale/FIR/wiki/screenshots/incidents.png)
+![incidents](https://github.com/user-attachments/assets/6fcb3794-b3b5-413a-81b7-11b35be67237)
 
 ## Searchbar
 
@@ -38,3 +38,4 @@ In all FIR views, you will always have a searchbar at your disposal at the top o
 * `severity[:<>]<int> - Will filter by severity level
 
 To search for all closed incidents regarding a phishing incident on John Doe's mailbox from the `Demo` business line, you would use a query like `john.doe@mailbox.com status:C category:phishing bl:demo`
+
