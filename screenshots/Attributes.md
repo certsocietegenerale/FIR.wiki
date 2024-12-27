@@ -4,7 +4,7 @@ Attributes are meant to associate numeric values with incidents. Good examples o
 * Number of stolen credentials
 * Duration of unavailability
 
-![](https://github.com/certsocietegenerale/FIR/wiki/screenshots/attributes.png)
+![attributes](https://github.com/user-attachments/assets/bbdebe6b-3a79-4edd-b8c6-09c5902ba903)
 
 ## Creating valid attributes
 
@@ -28,10 +28,10 @@ When you have valid attributes defined, you can add an attribute using the actio
 
 All the attributes that you define on incidents can then be used to generate statistics using the `Stats > Attributes` page. This will show you the following form, where you can filter (or not) incidents you want to include in your statistics. You can also select which data you want to display as bars, and which attributes you want to display as lines.
 
-![](https://github.com/certsocietegenerale/FIR/wiki/screenshots/attributes_stats_form.png)
+![attributes_stats_form](https://github.com/user-attachments/assets/d97ccbdb-5187-4b87-b3fb-9ab14080602c)
 
 This will display the following graph:
 
-![](https://github.com/certsocietegenerale/FIR/wiki/screenshots/attributes_stats_graph.png)
+![attributes_stats_graph](https://github.com/user-attachments/assets/1bbe706f-f027-44e7-8261-3589faa78fe7)
 
 Below the graph, you will find a list of matching incidents, with the selected attributes' values.
