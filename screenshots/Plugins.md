@@ -12,7 +12,7 @@ We recommend enabling them all for a better FIR experience!
 
 If you are a developer, you can also develop your own private plugins for extending FIR functionalities.
 
-Each plugin is located in a folder, which always starts by `fir_` and is located into FIR's root directory.
+Each plugin is located in a folder, which always starts by `fir_` and is located in FIR's root directory.
 
 ## Installing a plugin
 
