@@ -4,12 +4,12 @@ FIR is coded using Django, which is an MVC (model-view-controller)-oriented fram
 
 ```
 fir
+├── docker                               # Contain what's required to run FIR using docker
 ├── fir_alerting                         # Alerting plugin (sending context-aware emails from FIR)
 ├── fir_artifacts                        # Artifacts plugin (extract forensic artifacts - IPs, hostnames, etc.)
-├── fir_nuggets                          # FIR Nuggets (forensic investigation data)
-├── fir_plugins                          # FIR plugins (necessary core for plugins)
-├── fir_todos                            # Plugin to attribute tasks to users / BLs
-├── db.sqlite3                           # Dev. database
+├── fir_nuggets                          # FIR Nuggets plugin (forensic investigation data)
+├── fir_...                              # Other plugins
+....
 ├── fir
 │   ├── config                           # different configuration environments & installed_apps.txt
 │   ├── settings.py
@@ -39,7 +39,6 @@ fir
 ├── logs
 ├── manage.py                            # Django manager
 ├── README.md
-├── requirements-dev.txt                 # PIP install requirements (development)
 ├── requirements.txt                     # PIP install requirements
 ├── templates                            # Directory containing HTML files used throughout the application
 │   └── <directories>
