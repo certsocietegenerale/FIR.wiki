@@ -2,11 +2,11 @@ The architecture of FIR is very modular and can be extended using plugins.
 
 Some functionalities are considered "core" and therefore are always enabled. Others can can be enabled or disabled at will.
 
-Some available plugins are:
+Example of optional available plugins are:
 
-* `fir_todos` to be able to set task lists per incident and attribute them to business lines.
-* `fir_nuggets` to be able to record technical findings (golden nuggets) and automatically sort them according to their timestamps, creating an investigation timeline.
-* `fir_alerting` to be able to create templates and send email alerts directly through FIR's web-interface.
+* `fir_todos`: this plugin allow to set task lists per incident and attribute them to business lines.
+* `fir_nuggets`: If this plugin is enabled, users will be able to record technical findings (golden nuggets) and automatically sort them according to their timestamps, creating an investigation timeline.
+* `fir_alerting`: This plugin allow users to send email alerts directly through FIR's web-interface.
 
 We recommend enabling them all for a better FIR experience!
 
