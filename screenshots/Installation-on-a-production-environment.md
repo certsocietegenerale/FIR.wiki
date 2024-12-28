@@ -203,35 +203,6 @@ $ sudo systemctl start fir_worker.service # start FIR celery worker
 $ sudo systemctl enable fir_worker.service # configure celery worker to start automatically on boot
 ```
 
-## Create initial data
-
-Since you're not inputing any test data, you must manually populate different elements needed for FIR to work: users, incident categories, business lines / customers, and some labels. Everything can be done from the admin panel on `http://localhost/admin` with superuser credentials.
-
-### Creating labels
-
-Labels are used to populate choices in some incident fields:
-
-* Detection source
-* Actions taken
-* Actor
-* Plan
-
-FIR uses these "label groups" to know how where to map the labels. If you followed the steps above, labels should already be set with some defaults.
-
-The four mandatory label groups are `detection`, `action`, `actor`, and `plan`. You can add these through the admin interface in the "Label groups" section. 
-
-You should then specify options for each of the labels. Remember that an incident has a mandatory `detection` field, and comments have a mandatory `action` field; You'll need to populate at least those two. Other fields are optional, but we strongly encourage you to use them. For a more complete list of what we recommend you to use, inspire yourself from the fixtures in `incident/fixtures/01_seed_data.json`
-
-### Creating users
-
-Point your web browser to http://fir.domain.com/admin/ and log in with the superuser credentials you specified during install. If you imported users from the provided fixtures, the default superuser credentials are `admin`:`admin`.
-
-Once you're logged in, click on the `Add` button in the `Users` row. Fill-in the fields and click on save. On the next screen, go to the `Groups` section, click on "incident handlers", and on the arrow to add it to the column "Chosen groups". Click on `Save` at the bottom of the screen.
-
-Next, you need to add a profile to the user (this will be automated in future releases). Still logged in as the super-user, click on "Add" in the "Profiles" row of the admin panel. Select the created user and chose the number of incidents they will see in their view. Click "Save", and log out.
-
-You made it! You can now log-in with the newly created user and start handling incidents like a boss by pointing your browser to http://fir.yourdomain.com/.
-
 ## Keeping your FIR installation up-to-date
 
 Pull the repo:
