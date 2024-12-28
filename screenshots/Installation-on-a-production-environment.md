@@ -128,7 +128,7 @@ $ sudo systemctl enable fir.service # configure FIR to start automatically on bo
 
 Please note that it will only work if your configuration file is `fir/config/production.py`. Otherwise, you will need to update the file `fir/wsgi.py` with the correct settings module.
 
-## nginx
+## Nginx reverse proxy
 
 Download uwsgi params:
 
@@ -207,10 +207,13 @@ $ sudo systemctl enable fir_worker.service # configure celery worker to start au
 
 Pull the repo:
 
+    $ sudo -u www-data bash
+    $ cd /opt/fir/FIR
     $ git pull
 
 Apply migrations, if any:
 
+    $ source ../env-FIR/bin/activate
     $ ./manage.py migrate --settings fir.config.production
 
 Update static files, if necessary:
@@ -219,4 +222,5 @@ Update static files, if necessary:
 
 Restart the server:
 
+    $ exit
     $ sudo systemctl restart fir
