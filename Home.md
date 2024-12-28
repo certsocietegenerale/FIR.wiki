@@ -6,10 +6,10 @@ If you're going to use or test FIR, we recommend that you start reading up here 
 * Installation
   * [Running FIR using docker](https://github.com/certsocietegenerale/FIR/tree/master/docker) (recommended for testing or occasional usage)
   * [[Installation on a production environment]] (recommended for daily usage)
+  * [[Installing Plugins]]
 * User Manual:
   * [[Creating and editing incidents]]
   * [[Incident views]]
   * [[Stats]]
 * Development: 
   * [[Architecture details|Architecture]]
-  * [[Plugins|Plugins]]
