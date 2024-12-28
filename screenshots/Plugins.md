@@ -16,6 +16,6 @@ Each plugin is located in a folder, which always starts by `fir_` and is located
 
 ## Installing a plugin
 
-In order to install a plugin, you just need to add the plugin name in `fir/config/installed_apps.txt`. That's it.
+In order to install a plugin, you just need to add the plugin name in `fir/config/installed_apps.txt`, then restart FIR. That's it.
 
 Then, follow the installation steps specified in the plugin's README file (if there is one). Some plugins require configuration to be added to `fir/config/production.py` in order to work properly.
