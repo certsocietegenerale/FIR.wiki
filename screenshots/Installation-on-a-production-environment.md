@@ -74,8 +74,7 @@ Collect static files (these will be cached for better performance)
 
 If you want to use internationalization:
 
-    $ cd incidents
-    $ django-admin compilemessages
+    $ python manage.py compilemessages
 
 This will generate a bunch of `.mo` files that Django will use for translating the UI. This command should also be run in the directories of plugins that support internationalization.
 
