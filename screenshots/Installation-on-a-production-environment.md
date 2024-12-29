@@ -4,7 +4,7 @@
 
 This will explain how to install FIR on a production environment. As an example, we will be using `nginx` as a reverse-proxy and `MySQL` as DBMS. Feel free to adapt it to you own needs (PostgreSQL, Apache, etc.)
 
-This procedure was tested on a Ubuntu 22.04 system. 
+This procedure was tested on an Ubuntu system. 
 
 ## Install Prerequisites
 
