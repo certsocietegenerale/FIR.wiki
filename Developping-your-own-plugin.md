@@ -1,0 +1,38 @@
+The architecture of FIR is very modular and can be extended using plugins.
+
+
+A plugin is a set of files in a folder, which are defined like this: 
+
+```
+fir
+├── fir_<yourplugin>   # name of your plugin
+│   ├── urls.py        # URLs file. This the only required file in a plugin
+│   ├── views.py       # The controller (and not the view, as its name would imply). Will handle response to HTTP requests
+│   ├── models.py      # Should contain "objects" of your plugin, the one that will be stored in DB. An example of "object" is a todo, an incident, a comment, etc...
+│   ├── templates
+│   │   └── fir_<yourplugin>
+│   │       └── sometemplate.html  # May contain some Jinja2 templates
+│   ├── admin.py       # Can contain code to customize Django Admin pannel
+│   ├── forms.py       # Can contain code relative to forms.
+│   ├── fixtures
+│   │   └── 001-<yourplugin>.json  # May contain initial data relative to your plugin
+```
+
+The only required file for a plugin is `urls.py`. This file MUST contain two variables:
+- `app_name`, which should contain the name of your plugin: `app_name = "fir_myplugin"` 
+- `urlpatterns`, which should be a list of URLs that can be called. If your plugin doesn't have any HTTP endpoint, you can set this variable to an empty list (`urlpatterns = []`)
+
+The other files are all optional, you are free to create them or not depending on your plugin purpose
+
+### Jinja2 templates and plugin_points
+
+During development of your plugin, you may want to use Jinja2 templates to add additional content into an existing page of FIR.
+
+This is exactly what `plugin_points` are designed for!
+
+Plugin points are a way for your plugin to embed additional content into an existing page of FIR.
+
+For instance, if a plugin point named `dashboard_tab` has been defined somewhere in any FIR template, then you can create a file at  `fir_<yourplugin>/template/fir_<yourplugin>/plugins/dashboard_tab.html`. This file will be included automatically at the location of the plugin point.
+
+Here is how Plugin points are declared in FIR templates : `{% plugin_point 'dashboard_tab' %}`. Plugin points have been defined in most existing HTML files of FIR, they are all usable by your plugin! 
+
