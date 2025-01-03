@@ -8,7 +8,7 @@ fir
 ├── fir_<yourplugin>   # name of your plugin
 │   ├── urls.py        # URLs file. This the only required file in a plugin
 │   ├── views.py       # The controller (and not the view, as its name would imply). Will handle response to HTTP requests
-│   ├── models.py      # Should contain "objects" of your plugin, the one that will be stored in DB. An example of "object" is a todo, an incident, a comment, etc...
+│   ├── models.py      # Should contain "objects" of your plugin, the ones that will be stored in DB. An example of "object" is a todo, an incident, a comment, etc...
 │   ├── templates
 │   │   └── fir_<yourplugin>
 │   │       └── sometemplate.html  # May contain some Jinja2 templates
