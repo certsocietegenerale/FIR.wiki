@@ -17,14 +17,13 @@ fir
 │   ├── wsgi.py
 ├── incidents
 │   ├── static
-│   │   ├── css                              # bootstrap CSS
+│   │   ├── vendor                           # non-customized packages (nvd3, bootstrap, etc...)
+│   │   |   ├── bootstrap
+│   │   |   ├── select
+|   |   |   ....
 │   │   ├── custom_css                       # Custom CSS
 │   │   ├── custom_js                        # Custom JS
-│   │   ├── fonts                            # fonts
 │   │   ├── img                              # images
-│   │   ├── js                               # bootstrap JS
-│   │   ├── momentjs                         # Time display JS
-│   │   └── select                           # Select widget CSS / JS
 │   ├── admin.py                         # various admin settings
 │   ├── custom_urls 
 │   ├── fixtures                         # initial data
