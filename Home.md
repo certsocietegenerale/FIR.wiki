@@ -14,3 +14,4 @@ If you're going to use or test FIR, we recommend that you start reading up here 
   * [[Stats]]
 * Development: 
   * [[Architecture details|Architecture]]
+  * [[Developping your own plugin]]
