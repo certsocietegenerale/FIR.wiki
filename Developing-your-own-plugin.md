@@ -1,6 +1,5 @@
 The architecture of FIR is very modular and can be extended using plugins.
 
-
 A plugin is a set of files in a folder, which are defined like this: 
 
 ```
@@ -32,7 +31,9 @@ fir
 │   └── requirements.txt           # Python requirements of your library, if any.
 ```
 
-The only required file for a plugin is `urls.py`. This file MUST contain two variables:
+In order to create your own plugin, you just need to create a folder named `fir_<yourplugin>` in the root directory of FIR.
+
+The only required file in a plugin is `urls.py`. This file MUST contain two variables:
 - `app_name`, which should contain the name of your plugin: `app_name = "fir_myplugin"` 
 - `urlpatterns`, which should be a list of URLs that can be called. If your plugin doesn't have any HTTP endpoint, you can set this variable to an empty list (`urlpatterns = []`)
 
