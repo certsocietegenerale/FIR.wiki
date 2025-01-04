@@ -35,7 +35,7 @@ The other files are all optional, you are free to create them or not depending o
 
 ### Jinja2 templates and plugin_points
 
-During development of your plugin, you may want to use Jinja2 templates to add additional content into an existing page of FIR.
+During development of your plugin, you may want to add additional content into an existing HTML page of FIR.
 
 This is exactly what `plugin_points` are designed for!
 
