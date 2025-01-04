@@ -9,22 +9,27 @@ fir
 │   ├── urls.py        # URLs file. This the only required file in a plugin
 │   ├── views.py       # The controller (and not the view, as its name would imply). Will handle response to HTTP requests
 │   ├── models.py      # Should contain "objects" of your plugin, the ones that will be stored in DB. An example of "object" are todos,  incidents, comments, etc...
+│   ├── migrations     # Django migrations related to changes in models.py. Can be generated using 'manage.py makemigrations'
+│   │   └── 0001.py
 │   ├── templates
 │   │   └── fir_<yourplugin>
 │   │       └── sometemplate.html  # May contain some Jinja2 templates
-│   ├── admin.py       # Can contain code to customize Django Admin pannel
+│   ├── templatetags
+│   │   └── <exemple-of-tag>.py    # If you are using Jinja2 tags in your template, the code of those tags should be placed here
+│   ├── admin.py       # Can contain code to customize Django Admin panel
 │   ├── forms.py       # Can contain code relative to forms.
 │   ├── fixtures
 │   │   └── 001-<yourplugin>.json  # May contain initial data relative to your plugin
 │   ├── locale
 │   │   └── <2 letters country-code>
 │   │       └── LC_MESSAGES
-│   │           └── django.po      # localization: language file of your plugin
+│   │           └── django.po      # localization: language file of your plugin. Can be generated using 'manage.py compilemessages -l <country-code>'
 │   ├── static
 │   │   └── fir_<yourplugin>
-│   │       ├── <yourplugin>.js
-│   │       └── vendor
-│   │           └── <public library folder>  # Location of public library code: bootstrap, javascript libraries, etc...
+│   │       ├── vendor
+│   │       |   └── <public library folder>  # Location of libraries code: bootstrap, javascript libraries, etc...
+│   │       └── <yourplugin>.js              # Location of custom javascript, font or CSS files
+│   └── requirements.txt           # python requirements of your library, if any.
 ```
 
 The only required file for a plugin is `urls.py`. This file MUST contain two variables:
