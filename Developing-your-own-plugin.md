@@ -15,7 +15,7 @@ fir
 │   │   └── fir_<yourplugin>
 │   │       └── sometemplate.html  # May contain some Jinja2 templates
 │   ├── templatetags
-│   │   └── <exemple-of-tag>.py    # If you are using Jinja2 tags in your template, the code of those tags should be placed here
+│   │   └── <exemple-of-tag>.py    # If you are using Jinja2 tags in your templates, the code of those tags should be placed here
 │   ├── admin.py       # Can contain code to customize Django Admin panel
 │   ├── forms.py       # Can contain code relative to forms.
 │   ├── fixtures
