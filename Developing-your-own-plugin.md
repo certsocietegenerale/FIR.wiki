@@ -16,13 +16,22 @@ fir
 │   ├── forms.py       # Can contain code relative to forms.
 │   ├── fixtures
 │   │   └── 001-<yourplugin>.json  # May contain initial data relative to your plugin
+│   ├── locale
+│   │   └── <2 letters country-code>
+│   │       └── LC_MESSAGES
+│   │           └── django.po      # localization: language file of your plugin
+│   ├── static
+│   │   └── fir_<yourplugin>
+│   │       ├── <yourplugin>.js
+│   │       └── vendor
+│   │           └── <public library folder>  # Location of public library code: bootstrap, javascript libraries, etc...
 ```
 
 The only required file for a plugin is `urls.py`. This file MUST contain two variables:
 - `app_name`, which should contain the name of your plugin: `app_name = "fir_myplugin"` 
 - `urlpatterns`, which should be a list of URLs that can be called. If your plugin doesn't have any HTTP endpoint, you can set this variable to an empty list (`urlpatterns = []`)
 
-The other files are all optional, you are free to create them or not depending on your plugin purpose
+The other files are all optional, you are free to create them or not depending on your plugin purpose.
 
 ### Jinja2 templates and plugin_points
 
