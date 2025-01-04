@@ -39,7 +39,7 @@ During development of your plugin, you may want to add additional content into a
 
 This is exactly what `plugin_points` are designed for!
 
-Plugin points are a way for your plugin to embed additional content into an existing page of FIR.
+Plugin points are a way for your plugin to embed additional content into an existing Jinja2 template of FIR.
 
 For instance, if a plugin point named `dashboard_tab` has been defined somewhere in any FIR template, then you can create a file at  `fir_<yourplugin>/template/fir_<yourplugin>/plugins/dashboard_tab.html`. This file will be included automatically at the location of the plugin point.
 
