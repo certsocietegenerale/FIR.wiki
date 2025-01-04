@@ -9,8 +9,8 @@ fir
 │   ├── urls.py        # URLs file. This the only required file in a plugin
 │   ├── views.py       # The controller (and not the view, as its name would imply). Will handle response to HTTP requests
 │   ├── models.py      # Should contain "objects" of your plugin, the ones that will be stored in DB. An example of "object" are todos,  incidents, comments, etc...
-│   ├── migrations     # Django migrations related to changes in models.py. Can be generated using 'manage.py makemigrations'
-│   │   └── 0001.py
+│   ├── migrations
+│   │   └── 0001.py    # Django migrations related to changes in models.py. Can be generated using 'manage.py makemigrations'
 │   ├── templates
 │   │   └── fir_<yourplugin>
 │   │       └── sometemplate.html  # May contain some Jinja2 templates
@@ -19,7 +19,7 @@ fir
 │   ├── admin.py       # Can contain code to customize Django Admin panel
 │   ├── forms.py       # Can contain code relative to forms.
 │   ├── fixtures
-│   │   └── 001-<yourplugin>.json  # May contain initial data relative to your plugin
+│   │   └── 001-<yourplugin>.json  # May contain initial data relative to your plugin. Can be generated using 'manage.py dumpdata'
 │   ├── locale
 │   │   └── <2 letters country-code>
 │   │       └── LC_MESSAGES
