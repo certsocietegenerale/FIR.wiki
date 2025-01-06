@@ -21,7 +21,7 @@ fir
 │   ├── fixtures
 │   │   └── 001-<yourplugin>.json  # May contain initial data relative to your plugin. Can be generated using 'manage.py dumpdata'
 │   ├── locale
-│   │   └── <2 letters country-code>
+│   │   └── <country-code>
 │   │       └── LC_MESSAGES
 │   │           └── django.po      # Localization: language file of your plugin. Can be generated using 'manage.py compilemessages -l <country-code>'
 │   ├── static
