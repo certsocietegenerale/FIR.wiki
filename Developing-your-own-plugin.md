@@ -5,7 +5,7 @@ A plugin is a set of files in a folder, which are defined like this:
 ```
 fir
 ├── fir_<yourplugin>   # name of your plugin
-│   ├── urls.py        # URLs file. This the only required file in a plugin
+│   ├── urls.py        # URLs file. This is the only required file in a plugin
 │   ├── views.py       # The controller (and not the view, as its name would imply). Will handle response to HTTP requests
 │   ├── models.py      # Should contain "objects" of your plugin, the ones that will be stored in DB. An example of "object" are todos,  incidents, comments, etc...
 │   ├── migrations
@@ -28,7 +28,8 @@ fir
 │   │       ├── vendor
 │   │       |   └── <public library folder>  # Location of library code: bootstrap, javascript libraries, etc...
 │   │       └── <yourplugin>.js              # Location of custom javascript, font or CSS files
-│   └── requirements.txt           # Python requirements of your library, if any.
+│   ├── hooks.py            # Hooks file. Can contain code to enrich existing functionalities.
+│   └── requirements.txt    # Python requirements of your library, if any.
 ```
 
 In order to create your own plugin, you just need to create a folder named `fir_<yourplugin>` in the root directory of FIR.
@@ -50,4 +51,3 @@ Plugin points are a way for your plugin to embed additional content into an exis
 For instance, if a plugin point named `dashboard_tab` has been defined somewhere in any FIR template, then you can create a file at  `fir_<yourplugin>/template/fir_<yourplugin>/plugins/dashboard_tab.html`. This file will be included automatically at the location of the plugin point.
 
 Here is how Plugin points are declared in FIR templates : `{% plugin_point 'dashboard_tab' %}`. Plugin points have been defined in most existing HTML files of FIR, feel free to use them! 
-
