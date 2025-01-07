@@ -6,7 +6,7 @@ A plugin is a set of files in a folder, which are defined like this:
 fir
 ├── fir_<yourplugin>   # name of your plugin
 │   ├── urls.py        # URLs file. This is the only required file in a plugin
-│   ├── hooks.py            # Hooks file. Can contain code to enrich existing functionalities of FIR (eg, add a keyword that that be used in the search bar, etc...).
+│   ├── hooks.py       # Hooks file. Can contain code to enrich existing functionalities of FIR (eg, add a keyword that that be used in the search bar, etc...).
 │   ├── views.py       # The controller (and not the view, as its name would imply). Will handle response to HTTP requests
 │   ├── models.py      # Should contain "objects" of your plugin, the ones that will be stored in DB. An example of "object" are todos,  incidents, comments, etc...
 │   ├── migrations
@@ -27,8 +27,9 @@ fir
 │   ├── static
 │   │   └── fir_<yourplugin>
 │   │       ├── vendor
-│   │       |   └── <public library folder>  # Location of library code: bootstrap, javascript libraries, etc...
+│   │       │  └── <public library folder>  # Location of library code: bootstrap, javascript libraries, etc...
 │   │       └── <yourplugin>.js              # Location of custom javascript, font or CSS files
+│   ├── README.md           # Readme describing what your plugin does and how to install it
 │   └── requirements.txt    # Python requirements of your library, if any.
 ```
 
