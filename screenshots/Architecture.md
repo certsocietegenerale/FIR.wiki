@@ -18,9 +18,9 @@ fir
 ├── incidents
 │   ├── static
 │   │   ├── vendor                           # non-customized packages (nvd3, bootstrap, etc...)
-│   │   |   ├── bootstrap
-│   │   |   ├── select
-|   |   |   ....
+│   │   │  ├── bootstrap
+│   │   │  ├── select
+│   │   │  ....
 │   │   ├── custom_css                       # Custom CSS
 │   │   ├── custom_js                        # Custom JS
 │   │   ├── img                              # images
