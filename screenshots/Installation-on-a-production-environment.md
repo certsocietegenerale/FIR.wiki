@@ -89,13 +89,7 @@ $ pip install uwsgi
 then exit `env-FIR` virtualenv and `www-data` shell: you will need root permissions for the next steps
 
 
-Create a directory for the socket:
-
-```
-$ sudo install -d -o www-data -g www-data -m 700 /run/fir
-```
-
-Next, create a file in `/etc/systemd/system/fir.service` with the following content:
+Create a file in `/etc/systemd/system/fir.service` with the following content:
 
 ```
 [Unit]
@@ -106,6 +100,7 @@ After=syslog.target
 User=www-data
 Group=www-data
 WorkingDirectory=/opt/fir/FIR
+ExecStartPre=+install -d -o www-data -g www-data -m 700 /run/fir
 ExecStart=/opt/fir/env-FIR/bin/uwsgi --socket /run/fir/fir.sock --chdir /opt/fir/FIR --module fir.wsgi
 Restart=always
 KillSignal=SIGQUIT
