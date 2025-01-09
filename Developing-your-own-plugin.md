@@ -23,7 +23,7 @@ fir
 │   ├── locale
 │   │   └── <country-code>
 │   │       └── LC_MESSAGES
-│   │           └── django.po      # Localization: language file of your plugin. Can be generated using 'manage.py compilemessages -l <country-code>'
+│   │           └── django.po      # Localization: language file of your plugin. Can be generated using 'django-admin makemessages -l <country-code>'
 │   ├── static
 │   │   └── fir_<yourplugin>
 │   │       ├── vendor
@@ -52,3 +52,25 @@ Plugin points are a way for your plugin to embed additional content into an exis
 For instance, if a plugin point named `dashboard_tab` has been defined somewhere in any FIR template, then you can create a file at  `fir_<yourplugin>/template/fir_<yourplugin>/plugins/dashboard_tab.html`. This file will be included automatically at the location of the plugin point.
 
 Here is how Plugin points are declared in FIR templates : `{% plugin_point 'dashboard_tab' %}`. Plugin points have been defined in most existing HTML files of FIR, feel free to use them! 
+
+### Hooks 
+
+You may also want to enrich existing functionnalities of FIR when developping your plugin. For instance, you may want to:
+- Add new fields to an incident object
+- enrich default fields searched when an user type text in the search bar
+- enrich the search bar with new keywords (`myfield:somevalue`)
+- provide new API endpoints
+
+if you want to implement such things, you can create a file named `hooks.py` in your plugin folder. This file must contain a variable named `hooks` which should contains all hooks.
+
+```
+hooks = {
+    "keyword_filter": {},  # Can contain keywords that can be used in the search bar ("field:value")
+    "search_filter": [],  # Can contain default fields searched when an user type text in the search bar
+    "incident_fields": [],  # Add fields to an incident object
+    "api_endpoints": [],  # Add new API endpoints
+
+}
+```
+
+You can use [fir_nuggets](https://github.com/certsocietegenerale/FIR/blob/master/fir_nuggets/hooks.py) to see an example.
