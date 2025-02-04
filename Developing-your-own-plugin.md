@@ -67,6 +67,7 @@ if you want to implement such things, you can create a file named `hooks.py` in 
 hooks = {
     "keyword_filter": {},  # Can contain keywords that can be used in the search bar ("field:value")
     "search_filter": [],  # Can contain default fields searched when an user type text in the search bar
+    "incident_fields": [],  # Can contain custom extra fields of an incident
 }
 ```
 
