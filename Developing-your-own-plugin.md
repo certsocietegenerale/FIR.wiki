@@ -5,7 +5,7 @@ A plugin is a set of files in a folder, which are defined like this:
 ```
 fir
 ├── fir_<yourplugin>   # name of your plugin
-│   ├── urls.py        # URLs file. This is the only required file in a plugin
+│   ├── urls.py        # URLs of your plugins. If defined, this file MUST contain two variables, "urlpatterns" and "app_name"
 │   ├── hooks.py       # Hooks file. Can contain code to enrich existing functionalities of FIR (eg, add a keyword that that be used in the search bar, etc...).
 │   ├── views.py       # The controller (and not the view, as its name would imply). Will handle response to HTTP requests
 │   ├── models.py      # Should contain "objects" of your plugin, the ones that will be stored in DB. Examples of "object" are todos,  incidents, comments, etc...
@@ -35,11 +35,15 @@ fir
 
 In order to create your own plugin, you just need to create a folder named `fir_<yourplugin>` in the root directory of FIR.
 
-The only required file in a plugin is `urls.py`. This file MUST contain two variables:
+All files in a plugin are optional, you are free to create them or not depending on your plugin's purpose
+
+### urls.py
+
+One very important file in a plugin is `urls.py`. This file MUST contain two variables:
 - `app_name`, which should contain the name of your plugin: `app_name = "fir_myplugin"` 
 - `urlpatterns`, which should be a list of URLs that can be called. If your plugin doesn't have any HTTP endpoint, you can set this variable to an empty list (`urlpatterns = []`)
 
-The other files are all optional, you are free to create them or not depending on your plugin's purpose.
+If this file is missing, then your plugin won't have any URL/route.
 
 ### Jinja2 templates and plugin_points
 
@@ -106,4 +110,151 @@ You can use [fir_nuggets](https://github.com/certsocietegenerale/FIR/blob/master
 You can use [fir_nuggets](https://github.com/certsocietegenerale/FIR/blob/master/fir_nuggets/hooks.py) to see an example.
 
 
-# Tutorial: using hooks from scratch
+# Creating a new field from scratch
+
+Let's say we want to add a new field to incidents: a checkbox "Was reviewed by audit team".
+
+We can create a custom, private plugin for this purpose
+
+First, let's create our plugin 
+
+```
+(in fir root directory)
+mkdir fir_customfields
+cd fir_customfields
+```
+
+Then, let's define our model: Create a file `models.py` with the following content:
+
+```
+from django.db import models
+from incidents.models import Incident
+
+
+class CustomFields(models.Model):
+    incident = models.OneToOneField(Incident, on_delete=models.CASCADE, null=True)
+    was_reviewed_by_audit_team = models.BooleanField(default=False)
+```
+
+We now need to create: 
+- Django forms to be able to use this field in the GUI
+- API Serializer & filters to be able to view the fields in the API
+
+First, let's focus on the form. Create a file `forms.py` with the following content:
+
+```
+from django.forms import ModelForm
+from django import forms
+
+from fir_customfields.models import CustomFields
+
+
+class CustomFieldsForm(ModelForm):
+    """
+    Django form corresponding to the new fields
+    A django form is required if you want the user to be able to set this field
+    when creating/editing an indicent
+    """
+
+    was_reviewed_by_audit_team = forms.BooleanField(required=False)
+
+    class Meta:
+        model = CustomFields
+        fields = [
+            "was_reviewed_by_audit_team",
+        ]
+```
+
+Since we are creating a form, let's also create the jinja2 templates which will use it
+
+```
+mkdir -p templates/fir_customfields/plugins/
+```
+
+We will use the plugin_points [`details_properties`](https://github.com/certsocietegenerale/FIR/blob/37ae3785a0c60a1b5d2a06043bdb754130030eba/incidents/templates/events/detail-all.html#L101) and [`new_event_additional_fields_row1`](https://github.com/certsocietegenerale/FIR/blob/37ae3785a0c60a1b5d2a06043bdb754130030eba/incidents/templates/events/new.html#L116) in this example.
+
+Therefore, create `templates/fir_customfields/plugins/new_event_additional_fields_row1.html` with the following content
+
+```
+<div class="col-sm-2 checkbox aligned-with-stack{% if form.customfields.was_reviewed_by_audit_team.errors %} has-error{%endif%}">
+        <label>{{ form.customfields.was_reviewed_by_audit_team }} Was reviewed by the Audit Team</label>
+        {% include 'events/_form_errors.html' with errors=form.customfields.was_reviewed_by_audit_team.errors %}
+</div>
+```
+
+and create `templates/fir_customfields/plugins/details_properties.html` with the following content:
+
+```
+<td class="ps-3 pe-3 delim border-start border-secondary-subtle bg-secondary-subtle border-bottom-0">Reviewed By Audit Team</td><td class="ps-3 pe-3 border-secondary-subtle bg-secondary-subtle border-bottom-0">{{event.customfields.was_reviewed_by_audit_team }}</td>
+```
+
+Then, let's focus on the API. Create a file `api.py` with the following content:
+
+```
+from rest_framework import serializers
+import django_filters.rest_framework as filters
+
+from fir_customfields.models import CustomFields
+
+class CustomFieldsSerializer(serializers.ModelSerializer):
+    """
+    API Serializer corresponding to the new fields
+    A serializer is in charge of converting JSON data
+    from API HTTP requests/responses to Django objects, and vice versa
+    """
+
+    was_reviewed_by_audit_team = serializers.BooleanField(
+        default=False, read_only=False
+    )
+
+    class Meta:
+        model = CustomFields
+        fields = [
+            "was_reviewed_by_audit_team",
+        ]
+
+```
+
+Finally, we need to create `hooks.py` with the following content:
+
+```
+import django_filters.rest_framework as filters
+
+from fir_customfields.models import CustomFields
+from fir_customfields.api import CustomFieldsSerializer
+from fir_customfields.forms import CustomFieldsForm
+
+hooks = {
+    "incident_fields": [
+        (
+            "customfields",  # name of the fields group in "incident" object
+            # if one incident can have multiple instance of your object (OneToMany/ManyToMany
+            # relationship), this name need to end with '_set'
+            CustomFieldsForm,  # Django Form
+            CustomFieldsSerializer(
+                many=False, read_only=False, required=False  # API Serializer
+            ),
+            {  # API filters corresponding to the new fields
+                # Filters are GET parameters used to select specific incidents
+                # eg: '/api/incidents?was_reviewed_by_audit_team=True'
+                "was_reviewed_by_audit_team": filters.BooleanFilter(
+                    field_name="customfields__was_reviewed_by_audit_team"
+                ),
+            },
+        ),
+    ]
+}
+```
+
+We now have the base for our module! The last thing we need is to 
+
+Our module is now ready. We now need to enable the module, and create the module tables in database (django migrations) :
+
+```
+(in fir root directory)
+echo "fir_customfields" >> fir/config/installed_apps.txt
+python manage.py makemigrations fir_customfields
+python manage.py migrate fir_customfields
+```
+
+That's it! You now have have created a new field
