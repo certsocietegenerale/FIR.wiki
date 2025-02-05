@@ -57,7 +57,7 @@ For instance, if a plugin point named `dashboard_tab` has been defined somewhere
 
 Here is how Plugin points are declared in FIR templates : `{% plugin_point 'dashboard_tab' %}`. Plugin points have been defined in most existing HTML files of FIR, feel free to use them! 
 
-### Hooks 
+### hooks.py
 
 You may also want to enrich existing functionnalities of FIR when developping your plugin. For instance, you may want to:
 - Add new fields to an incident object
