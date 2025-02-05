@@ -79,7 +79,7 @@ Let's detail each hook
 
 #### incident_fields
 
-This hook can contain extra fields which are added to an incident. It can contain the following content:
+This hook can contain extra fields which are added to an incident. It can contain the following data:
 
 ```
 hooks = {
