@@ -65,10 +65,45 @@ if you want to implement such things, you can create a file named `hooks.py` in 
 
 ```
 hooks = {
+    "incident_fields": [],  # Can contain custom extra fields of an incident
     "keyword_filter": {},  # Can contain keywords that can be used in the search bar ("field:value")
     "search_filter": [],  # Can contain default fields searched when an user type text in the search bar
-    "incident_fields": [],  # Can contain custom extra fields of an incident
 }
 ```
 
+Let's detail each hook
+
+#### incident_fields
+
+This hook can contain extra fields which are added to an incident. It can contain the following content:
+
+```
+hooks = {
+    "incident_fields": [
+        (
+            "name",  # name of the new fields group (a group is attached to a django model, and can contain multiple fields)
+            djangoform,  # Django ModelForm. Need to be defined if you want the field to available in templates (an therefore editable by the user in GUI).
+            apiserializer,  # API ModelSerializer. Need to be defined if you want the field to be displayed/available in API
+            {"field1": filterField1, "field2": filterField2},  # list of API filters. Need to be defined if you want to select specific incidents in API via GET parameters
+        ),
+        (
+            "name2",  # name of another fields group
+            None,  # If you don't need the field to be available in templates or in API, you can enter None instead of defining an unused ModelForm/ModelSerializer/Filter
+            apiserializer2,
+            {"field3": filterField1, "field4": filterField4},
+        ),
+        ....
+    ],
+}
+```
+
+#### keyword_filter
+
 You can use [fir_nuggets](https://github.com/certsocietegenerale/FIR/blob/master/fir_nuggets/hooks.py) to see an example.
+
+#### search_filter
+
+You can use [fir_nuggets](https://github.com/certsocietegenerale/FIR/blob/master/fir_nuggets/hooks.py) to see an example.
+
+
+# Tutorial: using hooks from scratch
