@@ -43,7 +43,9 @@ One very important file in a plugin is `urls.py`. This file MUST contain two var
 - `app_name`, which should contain the name of your plugin: `app_name = "fir_myplugin"` 
 - `urlpatterns`, which should be a list of URLs that can be called. If your plugin doesn't have any HTTP endpoint, you can set this variable to an empty list (`urlpatterns = []`)
 
-If this file is missing, then your plugin won't have any URL/route.
+I can also contain an optional third variable, `api_urls = []`, which should be a list of your plugin API routes.
+
+This file is optional, but quite important : if it is missing, then your plugin won't have any URL/API route.
 
 ### Jinja2 templates and plugin_points
 
