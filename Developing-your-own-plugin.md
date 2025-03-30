@@ -39,7 +39,7 @@ All files in a plugin are optional, you are free to create them or not depending
 
 ### urls.py
 
-One very important file in a plugin is `urls.py`. This file MUST contain two variables:
+One very important file in a plugin is `urls.py`. This file is in charge of defining the URLs & API endpoints of your plugins. It MUST contain two variables:
 - `app_name`, which should contain the name of your plugin: `app_name = "fir_myplugin"` 
 - `urlpatterns`, which should be a list of URLs that can be called. If your plugin doesn't have any HTTP endpoint, you can set this variable to an empty list (`urlpatterns = []`)
 
