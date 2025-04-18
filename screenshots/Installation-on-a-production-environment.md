@@ -48,7 +48,7 @@ Create a production configuration file by copying the `fir/config/production.py.
     $ cp fir/config/production.py.sample fir/config/production.py
 
 **Change the settings in the `production.py` file according to your setup. This includes the `ALLOWED_HOSTS` directive - change it to whatever `vhost` you're planning to use in your deployment.**
-**Also, remember to change the [timezone](https://github.com/certsocietegenerale/FIR/blob/7f1d550ab4de46ed1ed8d003730a0316ce71a61b/fir/config/base.py#L14) in `base.py`**
+**Also, remember to change the [timezone](https://github.com/certsocietegenerale/FIR/blob/eb2a93e2a69db8f939876a771ee214e72e616ba2/fir/config/base.py#L20) in `base.py`**
 
 If you want to enable the [[plugins|Plugins]], copy the `fir/config/installed_apps.txt.sample` file to `fir/config/installed_apps.txt`:
 
