@@ -178,16 +178,16 @@ We will use the plugin_points [`details_properties`](https://github.com/certsoci
 Therefore, create `templates/fir_customfields/plugins/new_event_additional_fields_row1.html` with the following content
 
 ```
-<div class="col-sm-2 checkbox aligned-with-stack{% if form.customfields.was_reviewed_by_audit_team.errors %} has-error{%endif%}">
+<div class="col-sm-2 checkbox aligned-with-stack{% if form.customfields.was_reviewed_by_audit_team.errors %} has-error{% endif %}">
         <label>{{ form.customfields.was_reviewed_by_audit_team }} Was reviewed by the Audit Team</label>
-        {% include 'events/_form_errors.html' with errors=form.customfields.was_reviewed_by_audit_team.errors %}
+        {% include "events/_form_errors.html" with errors=form.customfields.was_reviewed_by_audit_team.errors %}
 </div>
 ```
 
 and create `templates/fir_customfields/plugins/details_properties.html` with the following content:
 
 ```
-<td class="ps-3 pe-3 delim border-start border-secondary-subtle bg-secondary-subtle border-bottom-0">Reviewed By Audit Team</td><td class="ps-3 pe-3 border-secondary-subtle bg-secondary-subtle border-bottom-0">{{event.customfields.was_reviewed_by_audit_team }}</td>
+<td class="ps-3 pe-3 delim border-start border-secondary-subtle bg-secondary-subtle border-bottom-0">Reviewed By Audit Team</td><td class="ps-3 pe-3 border-secondary-subtle bg-secondary-subtle border-bottom-0">{{ event.customfields.was_reviewed_by_audit_team }}</td>
 ```
 
 Then, let's focus on the API. Create a file `api.py` with the following content:
