@@ -57,7 +57,7 @@ Plugin points are a way for your plugin to embed additional content into an exis
 
 For instance, if a plugin point named `dashboard_tab` has been defined somewhere in any FIR template, then you can create a file at  `fir_<yourplugin>/template/fir_<yourplugin>/plugins/dashboard_tab.html`. This file will be included automatically at the location of the plugin point.
 
-Here is how Plugin points are declared in FIR templates : `{% plugin_point 'dashboard_tab' %}`. Plugin points have been defined in most existing HTML files of FIR, feel free to use them! 
+Here is how Plugin points are declared in FIR templates : `{% plugin_point "dashboard_tab" %}`. Plugin points have been defined in most existing HTML files of FIR, feel free to use them! 
 
 ### hooks.py
 
