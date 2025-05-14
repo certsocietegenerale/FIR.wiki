@@ -248,7 +248,7 @@ hooks = {
 }
 ```
 
-We now have the base for our module! The last thing we need is to do is to enable our module:
+We now have the base for our module! The last thing we need is to do is to enable it:
 
 ```
 (in fir root directory)
