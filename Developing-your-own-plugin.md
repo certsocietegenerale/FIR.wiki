@@ -173,7 +173,7 @@ Since we are creating a form, let's also create the jinja2 templates which will 
 mkdir -p templates/fir_customfields/plugins/
 ```
 
-We will use the plugin_points [`details_properties`](https://github.com/certsocietegenerale/FIR/blob/37ae3785a0c60a1b5d2a06043bdb754130030eba/incidents/templates/events/detail-all.html#L101) and [`new_event_additional_fields_row1`](https://github.com/certsocietegenerale/FIR/blob/37ae3785a0c60a1b5d2a06043bdb754130030eba/incidents/templates/events/new.html#L116) in this example.
+We will use the plugin_points [`details_properties`](https://github.com/certsocietegenerale/FIR/blob/02a3b1da1c9e56b994f54ae91a5100e134cecdd6/incidents/templates/events/detail-all.html#L92) and [`new_event_additional_fields_row1`](https://github.com/certsocietegenerale/FIR/blob/02a3b1da1c9e56b994f54ae91a5100e134cecdd6/incidents/templates/events/new.html#L117) in this example.
 
 Therefore, create `templates/fir_customfields/plugins/new_event_additional_fields_row1.html` with the following content
 
