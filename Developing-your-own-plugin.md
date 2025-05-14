@@ -248,9 +248,7 @@ hooks = {
 }
 ```
 
-We now have the base for our module! The last thing we need is to 
-
-Our module is now ready. We now need to enable the module, and create the module tables in database (django migrations) :
+We now have the base for our module! The last thing we need is to do is to enable our module:
 
 ```
 (in fir root directory)
