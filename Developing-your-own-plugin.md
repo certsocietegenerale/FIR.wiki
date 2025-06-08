@@ -7,8 +7,9 @@ fir
 ├── fir_<yourplugin>   # name of your plugin
 │   ├── urls.py        # URLs of your plugins. If defined, this file MUST contain two variables, "urlpatterns" and "app_name"
 │   ├── hooks.py       # Hooks file. Can contain code to enrich existing functionalities of FIR (eg, add a keyword that that be used in the search bar, etc...).
-│   ├── views.py       # The controller (and not the view, as its name would imply). Will handle response to HTTP requests
+│   ├── views.py       # The controller (and not the view, as its name would imply). Will handle response to HTTP requests.
 │   ├── models.py      # Should contain "objects" of your plugin, the ones that will be stored in DB. Examples of "object" are todos,  incidents, comments, etc...
+|   ├── api.py         # Contain code handling API endpoints of your plugin. The endpoints can be called both by the web browser (Ajax request) and by external scripts.
 │   ├── migrations
 │   │   └── 0001.py    # Django migrations related to changes in models.py. Can be generated using 'manage.py makemigrations'
 │   ├── templates
