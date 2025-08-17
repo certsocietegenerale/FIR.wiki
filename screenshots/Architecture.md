@@ -35,7 +35,6 @@ fir
 │   ├── urls.py                          # more URL routing
 │   └── views.py                         # Controller
 ├── LICENSE
-├── logs
 ├── manage.py                            # Django manager
 ├── README.md
 ├── requirements.txt                     # PIP install requirements
