@@ -11,7 +11,7 @@ fir
 ├── fir_...                              # Other plugins
 ....
 ├── fir
-│   ├── config                           # different configuration environments & installed_apps.txt
+│   ├── config                           # FIR config files & installed_apps.txt
 │   ├── settings.py
 │   ├── urls.py                          # base URLs routing for application 
 │   ├── wsgi.py
