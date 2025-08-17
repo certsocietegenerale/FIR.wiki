@@ -28,10 +28,10 @@ fir
 │   ├── custom_urls 
 │   ├── fixtures                         # initial data
 │   ├── forms.py                         # Forms
+│   ├── fields.py                        # fields used by django forms
 │   ├── migrations                       # DB migrations
 │   │   └── <files>
 │   ├── models.py                        # Database models
-│   ├── tests.py
 │   ├── urls.py                          # more URL routing
 │   └── views.py                         # Controller
 ├── LICENSE
