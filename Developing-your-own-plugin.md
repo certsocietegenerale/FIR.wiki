@@ -38,7 +38,7 @@ In order to create your own plugin, you just need to create a folder named `fir_
 
 All files in a plugin are optional, you are free to create them or not depending on your plugin's purpose
 
-### urls.py
+### URLs of your plugin
 
 One very important file in a plugin is `urls.py`. This file is in charge of defining the URLs & API endpoints of your plugins. It MUST contain two variables:
 - `app_name`, which should contain the name of your plugin: `app_name = "fir_myplugin"` 
@@ -48,7 +48,7 @@ I can also contain an optional third variable, `api_urls = []`, which should be 
 
 This file is optional, but quite important : if it is missing, then your plugin won't have any URL/API route.
 
-### Jinja2 templates and plugin_points
+### Backend templates with Jinja2 and plugin_points
 
 During development of your plugin, you may want to add additional content into an existing HTML page of FIR.
 
@@ -60,9 +60,9 @@ For instance, if a plugin point named `dashboard_tab` has been defined somewhere
 
 Here is how Plugin points are declared in FIR templates : `{% plugin_point "dashboard_tab" %}`. Plugin points have been defined in most existing HTML files of FIR, feel free to use them! 
 
-### hooks.py
+### Adding hooks to your plugin to enrich FIR functionalities: add new fields, new search keywords, etc.
 
-You may also want to enrich existing functionnalities of FIR when developping your plugin. For instance, you may want to:
+You may also want to enrich existing functionalities of FIR when developing your plugin. For instance, you may want to:
 - Add new fields to an incident object
 - enrich default fields searched when an user type text in the search bar
 - enrich the search bar with new keywords (`myfield:somevalue`)
