@@ -60,6 +60,14 @@ For instance, if a plugin point named `dashboard_tab` has been defined somewhere
 
 Here is how Plugin points are declared in FIR templates : `{% plugin_point "dashboard_tab" %}`. Plugin points have been defined in most existing HTML files of FIR, feel free to use them! 
 
+### Frontend templates with HandlebarsJS
+
+You may also want to implement dynamic HTML templates, which will be rendered directly in the user's browser based on data retrieved from API endpoints.
+
+FIR is using [HandlebarsJS](https://handlebarsjs.com/guide/expressions.html) for this purpose, with a slightly modified syntax (``${ }`` instead of ``{{ }}``) in order to not overlap with Jinja2.
+
+Handlebars templates are used throughout FIR, for instance in modules [`fir_threatintel`](https://github.com/certsocietegenerale/FIR/blob/master/fir_threatintel/templates/fir_threatintel/plugins/details_tab_content.html) or when [listing incidents](https://github.com/certsocietegenerale/FIR/blob/master/incidents/templates/events/table.html)
+
 ### Adding hooks to your plugin to enrich FIR functionalities: add new fields, new search keywords, etc.
 
 You may also want to enrich existing functionalities of FIR when developing your plugin. For instance, you may want to:
