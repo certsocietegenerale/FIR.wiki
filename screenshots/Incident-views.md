@@ -29,7 +29,7 @@ Incidents and events will display differently depending on their status:
 ## Searchbar
 
 In all FIR views, you will always have a searchbar at your disposal at the top of the webpage. The search bar will search by default in incidents' and events' subject, description, and comments. This search bar has support for:
-- Logical operators: `&&`, `||` and `!`. The operator `&&` is optional (Spaces are considered as a logical `&&`)
+- Logical operators: `&&`, `||` and `!`. The operator `&&` is optional (Spaces are considered to be logical `&&`)
 - quotes: `"`.
 - brackets: `(` and `)`
 
