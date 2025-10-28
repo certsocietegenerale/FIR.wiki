@@ -28,14 +28,21 @@ Incidents and events will display differently depending on their status:
 
 ## Searchbar
 
-In all FIR views, you will always have a searchbar at your disposal at the top of the webpage. The search bar will search by default in incidents' and events' subject, description, and comments. You can also use the following meta-keywords for more advanced filtering:
+In all FIR views, you will always have a searchbar at your disposal at the top of the webpage. The search bar will search by default in incidents' and events' subject, description, and comments. This search bar has support for:
+- Logical operators: `&&`, `||` and `!`. The operator `&&` is optional (Spaces are considered as a logical `&&`)
+- quotes: `"`.
+- brackets: `(` and `)`
 
-* `plan:<param>` - E.g. `plan:A` for all incidents that have their `plan` field set to `A`
-* `bl:<param>` - Will search for business lines. `bl:demo` will yield results for all incidents whose business lines contain the word `demo`. Case insensitive.
-* `category:<param>` - Will search for the specified term in the `category` field. Case insensitive.
-* `status:<param>` - E.g. `status:C` will only show closed incidents.
-* `starred` - This keyword will only show starred incidents.
-* `severity[:<>]<int> - Will filter by severity level
 
-To search for all closed incidents regarding a phishing incident on John Doe's mailbox from the `Demo` business line, you would use a query like `john.doe@mailbox.com status:C category:phishing bl:demo`
+ You can also use some meta-keywords for more advanced filtering:
 
+* `bl` - Will search for business lines. `bl:demo` will yield results for all incidents of business line `demo` (including incidents of BLs under demo)
+* `category` - Will search for the specified term in the `category` field.
+* `status` - E.g. `status:Open` will only show open incidents.
+* `artifact` - This keword will only show incidents having a specific aftifact
+
+To search for 
+- All non-closed incidents regarding a phishing incident on John Doe's mailbox,
+- And, all incidents from the business line `Demo Business Line 1`
+
+You would use a query like `artifact:"john.doe@mailbox.com" && (!status:Close && category:phishing) || bl:"Demo Business Line 1"`. The symbols `&&` are optional and could be replaced by spaces
