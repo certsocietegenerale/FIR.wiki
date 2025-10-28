@@ -45,4 +45,4 @@ To search for
 - All non-closed incidents regarding a phishing incident on John Doe's mailbox,
 - And, all incidents from the business line `Demo Business Line 1`
 
-You would use a query like `artifact:"john.doe@mailbox.com" && (!status:Close && category:phishing) || bl:"Demo Business Line 1"`. The symbols `&&` are optional and could be replaced by spaces
+You would use a query like `artifact:"john.doe@mailbox.com" && (!status:Close && category:phishing) || bl:"Demo Business Line 1"`. The symbols `&&` are optional and could be removed.
