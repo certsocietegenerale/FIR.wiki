@@ -32,6 +32,7 @@ In all FIR views, you will always have a searchbar at your disposal at the top o
 - Logical operators: `&&`, `||` and `!`. The operator `&&` is optional (Spaces are considered to be logical `&&`)
 - quotes: `"`.
 - brackets: `(` and `)`
+- Escape operator: `\`. For example, `\"` will be considered a litteral `"` and not as a quote.
 
 
  You can also use some meta-keywords for more advanced filtering:
