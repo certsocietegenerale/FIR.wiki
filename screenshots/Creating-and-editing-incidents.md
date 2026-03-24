@@ -15,12 +15,12 @@ Here is the description of the available fields:
 * `Date / Time`: date and time of the incident
 * `Is an incident`: differentiates between an event and an incident
 * `Description`: free-form text describing the event
+* `TLP`: The event confidentiality.
 
 When you are dealing with an incident, the following additional fields are available. These fields are only used for display and statistics:
 
 * `Actor`: who is the leader on this incident management? Default values are `CERT` and `Entity`
 * `Plan`: what is the named remediation plan used?
-* `Confidentiality`: from C0 to C3
 
 If you find yourself always filling the fields in the same way, you might want to use [[Incident Templates]].
 
