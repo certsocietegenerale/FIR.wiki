@@ -11,6 +11,7 @@ If you're going to use or test FIR, we recommend that you start reading up here 
   * [[Creating and editing incidents]]
   * [[Incident views]]
   * [[Incident templates]]
+  * [[Attributes]]
   * [[Stats]]
 * Development: 
   * [[Architecture details|Architecture]]
