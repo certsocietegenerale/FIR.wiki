@@ -9,8 +9,8 @@ If you're going to use or test FIR, we recommend that you start reading up here 
   * [[Installing Plugins|Plugins]]
 * User Manual:
   * [[Creating and editing incidents]]
-  * [[Incident views]]
   * [[Incident templates]]
+  * [[Incident views]]
   * [[Attributes]]
   * [[Stats]]
 * Development: 
