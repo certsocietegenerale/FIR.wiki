@@ -66,7 +66,7 @@ You may also want to implement dynamic HTML templates, which will be rendered di
 
 FIR is using [HandlebarsJS](https://handlebarsjs.com/guide/expressions.html) for this purpose, with a slightly modified syntax (``${ }`` instead of ``{{ }}``), to not overlap with Jinja2 templates.
 
-Handlebars templates are used throughout FIR, for instance in modules [`fir_threatintel`](https://github.com/certsocietegenerale/FIR/blob/master/fir_threatintel/templates/fir_threatintel/plugins/details_tab_content.html) or when [listing incidents](https://github.com/certsocietegenerale/FIR/blob/master/incidents/templates/events/table.html)
+Handlebars templates are used throughout FIR, for instance in modules [`fir_yeti`](https://github.com/certsocietegenerale/FIR/blob/master/fir_yeti/templates/fir_yeti/plugins/details_tab_content.html) or when [listing incidents](https://github.com/certsocietegenerale/FIR/blob/master/incidents/templates/events/table.html)
 
 ### Adding hooks to your plugin to enrich FIR functionalities: add new fields, new search keywords, etc.
 
