@@ -39,14 +39,14 @@ In all FIR views, you will always have a searchbar at your disposal at the top o
 
 * `bl` - Will search for business lines. `bl:demo` will yield results for all incidents of business line `demo` (including incidents of BLs under demo)
 * `category` - Will search for the specified term in the `category` field.
-* `status` - E.g. `status:Open` will only show open incidents.
+* `status` - E.g. `status:open` will only show open incidents.
 * `artifact` - This keword will only show incidents having a specific aftifact
 * `id` - The incident id
 * `plan` - Will search for the specified term in the plan field
-* `starred` - accepted value for True are : true, 1, yes, y. Everything else is considered as False
+* `starred` - accepted value for True are : `true`, `1`, `yes`, `y`. Everything else is considered as False
 * `opened_by` - the name of the user who opened the ticket
 * `severity` - Will search for the specified term in the severity field
-* `tlp` - Will search for the specified term in the tlp field
+* `tlp` - Will search for the specified term in the TLP field
 
 To search for 
 - All non-closed incidents regarding a phishing incident on John Doe's mailbox,
